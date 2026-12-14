@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steep – small-batch loose-leaf tea</title>
+<meta name="claude:search" content="An online store template selling small-batch loose-leaf tea. Visitors browse black, green and herbal teas, filter by type, add tins to a cart and send the order by WhatsApp or email. Tea tins are drawn in colour blocks on a pine-green and saffron palette. Also known as an e-commerce storefront or shop template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F5F1; --surface:#FFFFFF; --ink:#14291F; --muted:#51655A; --line:#D3DED6;
+  --brand:#17352B; --on-brand:#F1F5F1; --accent:#F2B632; --on-accent:#14291F; --danger:#B3261E;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A15; --surface:#18271F; --ink:#E8F0EA; --muted:#9BB0A3; --line:#2A3D32;
+    --brand:#0A120E; --on-brand:#E8F0EA; --accent:#F2B632; --on-accent:#14291F; --danger:#FF8A80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A15; --surface:#18271F; --ink:#E8F0EA; --muted:#9BB0A3; --line:#2A3D32;
+  --brand:#0A120E; --on-brand:#E8F0EA; --accent:#F2B632; --on-accent:#14291F; --danger:#FF8A80; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:30}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px)}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.cart-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:9px 18px;font-weight:600;display:flex;gap:8px;align-items:center}
+.cart-btn span{background:var(--on-accent);color:var(--accent);border-radius:999px;min-width:22px;padding:0 6px;text-align:center;font-size:.85rem}
+.hero{background:var(--brand);color:var(--on-brand);padding:clamp(32px,7vw,88px) clamp(16px,4vw,48px) clamp(40px,7vw,80px);display:grid;gap:32px;grid-template-columns:1.2fr 1fr;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6.5vw,5.2rem);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 18px;max-width:12ch}
+.hero p{max-width:44ch;margin:0 0 24px;color:color-mix(in srgb,var(--on-brand) 80%,transparent);font-size:1.1rem}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:12px 22px;font-weight:600;text-decoration:none}
+.stack{display:flex;gap:10px;justify-content:center;align-items:flex-end}
+.stack .tin{width:84px;height:120px}
+.stack .tin:nth-child(2){height:150px;width:96px}
+.stack .tin:nth-child(4){height:100px}
+main{padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
+h2{margin:0;font-size:1.8rem;letter-spacing:-.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{display:grid;place-items:center;padding:28px 0 20px}
+.tin{position:relative;width:96px;height:128px;border-radius:8px 8px 12px 12px;background:var(--c);display:grid;place-items:center;box-shadow:inset -10px 0 0 rgba(0,0,0,.14)}
+.tin::before{content:"";position:absolute;top:-10px;left:-4px;right:-4px;height:18px;border-radius:6px;background:var(--c);filter:brightness(.82)}
+.tin b{background:#F7F3E8;color:#14291F;width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:1.5rem}
+.info{padding:0 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{margin:0;font-size:1.15rem}
+.info small{color:var(--muted)}
+.info p{margin:4px 0 12px;color:var(--muted);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;font-size:1.2rem}
+.add{background:var(--brand);color:var(--on-brand);border:0;border-radius:8px;padding:8px 16px;font-weight:600}
+.add:active{transform:scale(.96)}
+footer{padding:32px clamp(16px,4vw,48px);color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden}
+aside.on{transform:none;visibility:visible}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;font-size:1.6rem;line-height:1;padding:4px 10px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:36px;height:36px;border-radius:8px;background:var(--c)}
+.it small{color:var(--muted);display:block}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:none}
+.empty{color:var(--muted);padding:32px 0;text-align:center}
+.co{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.co input{width:100%;padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem}
+.co .btn{text-align:center;width:100%}
+.co .alt{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.co [aria-disabled="true"]{opacity:.45;pointer-events:none}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.stack{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo"></div>
+  <button class="cart-btn" id="open" aria-label="Open cart">Cart <span id="count">0</span></button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Tea packed in small batches.</h1>
+    <p>Loose-leaf black, green and herbal teas, sealed fresh in 100 g tins. Order in a minute and we confirm on WhatsApp or email.</p>
+    <a class="btn" href="#shop">Shop the teas</a>
+  </div>
+  <div class="stack" aria-hidden="true" id="stack"></div>
+</section>
+
+<main id="shop">
+  <div class="bar">
+    <h2>All teas</h2>
+    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Free delivery on orders above <span id="free"></span>. Questions? Message us any time.</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Your cart">
+  <div class="ah"><h2>Your cart</h2><button class="x" id="close" aria-label="Close cart">&times;</button></div>
+  <div class="items" id="items"></div>
+  <div class="co" id="co">
+    <div class="total"><span>Total</span><span id="total"></span></div>
+    <input id="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+    <input id="addr" placeholder="Delivery address" autocomplete="street-address" aria-label="Delivery address">
+    <a class="btn" id="wa" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn alt" id="mail">Order by email</a>
+    <p class="hint" id="hint">Add your name and address to place the order.</p>
+  </div>
+</aside>
+
+<script>
+// ---- Edit these to make the store yours ----
+var STORE = "Steep";
+var CUR = "\u20B9";            // currency symbol
+var WHATSAPP = "919999999999"; // number with country code, no + or spaces
+var EMAIL = "orders@example.com";
+var FREE_OVER = 1000;
+var PRODUCTS = [
+  {id:1,name:"Assam Morning",type:"Black",c:"#8A3E1B",size:"100 g",price:320,note:"Malty and bold. Holds up to milk and sugar."},
+  {id:2,name:"Darjeeling Spring",type:"Black",c:"#B8742A",size:"100 g",price:540,note:"Light and floral, with a muscatel finish."},
+  {id:3,name:"Jasmine Pearls",type:"Green",c:"#2E7D5B",size:"100 g",price:480,note:"Hand-rolled leaves scented with jasmine blossom."},
+  {id:4,name:"Sencha Garden",type:"Green",c:"#4C9A2A",size:"100 g",price:420,note:"Grassy and clean, with a sweet finish."},
+  {id:5,name:"Tulsi Ginger",type:"Herbal",c:"#7B3F8C",size:"100 g",price:280,note:"Caffeine-free and warming. Good after dinner."},
+  {id:6,name:"Hibiscus Cooler",type:"Herbal",c:"#B8284A",size:"100 g",price:300,note:"Tart and ruby red. Brew it cold over ice."}
+];
+// --------------------------------------------
+var cart = {}, filter = "All";
+var $ = function(id){return document.getElementById(id)};
+function money(n){return CUR + n.toLocaleString("en-IN")}
+function save(){try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}}
+try{var s=JSON.parse(localStorage.getItem("cart")||"{}");if(s&&typeof s==="object")cart=s}catch(e){}
+
+$("logo").textContent = STORE;
+$("free").textContent = money(FREE_OVER);
+$("stack").innerHTML = PRODUCTS.slice(0,4).map(function(p){return '<div class="tin" style="--c:'+p.c+'"><b>'+p.name[0]+'</b></div>'}).join("");
+
+var types = ["All"].concat(PRODUCTS.map(function(p){return p.type}).filter(function(t,i,a){return a.indexOf(t)===i}));
+function renderChips(){
+  $("chips").innerHTML = types.map(function(t){return '<button class="chip" aria-pressed="'+(t===filter)+'" data-t="'+t+'">'+t+'</button>'}).join("");
+}
+function renderGrid(){
+  $("grid").innerHTML = PRODUCTS.filter(function(p){return filter==="All"||p.type===filter}).map(function(p){
+    return '<article class="card"><div class="thumb"><div class="tin" style="--c:'+p.c+'"><b>'+p.name[0]+'</b></div></div>'+
+    '<div class="info"><h3>'+p.name+'</h3><small>'+p.type+' tea &middot; '+p.size+'</small><p>'+p.note+'</p>'+
+    '<div class="row"><span class="price">'+money(p.price)+'</span><button class="add" data-add="'+p.id+'">Add to cart</button></div></div></article>';
+  }).join("");
+}
+function lines(){
+  return PRODUCTS.filter(function(p){return cart[p.id]>0}).map(function(p){return {p:p,q:cart[p.id]}});
+}
+function renderCart(){
+  var L = lines(), n = 0, t = 0;
+  L.forEach(function(l){n+=l.q;t+=l.q*l.p.price});
+  $("count").textContent = n;
+  $("total").textContent = money(t);
+  $("items").innerHTML = L.length ? L.map(function(l){
+    return '<div class="it"><div class="dot" style="--c:'+l.p.c+'"></div><div><strong>'+l.p.name+'</strong><small>'+money(l.p.price)+' each</small>'+
+    '<div class="qty"><button data-dec="'+l.p.id+'" aria-label="Remove one '+l.p.name+'">&minus;</button><span>'+l.q+'</span><button data-inc="'+l.p.id+'" aria-label="Add one '+l.p.name+'">+</button></div></div>'+
+    '<strong>'+money(l.q*l.p.price)+'</strong></div>';
+  }).join("") : '<p class="empty">Your cart is empty. Add a tin to get started.</p>';
+  $("co").style.display = L.length ? "grid" : "none";
+  var name = $("name").value.trim(), addr = $("addr").value.trim();
+  var ok = L.length && name && addr;
+  var msg = "New order from " + name + "\n" + L.map(function(l){return l.q+" x "+l.p.name+" ("+money(l.q*l.p.price)+")"}).join("\n") +
+    "\nTotal: " + money(t) + (t>=FREE_OVER?" (free delivery)":"") + "\nDeliver to: " + addr;
+  $("wa").href = ok ? "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg) : "#";
+  $("mail").href = ok ? "mailto:"+EMAIL+"?subject="+encodeURIComponent("Order from "+name)+"&body="+encodeURIComponent(msg) : "#";
+  $("wa").setAttribute("aria-disabled", ok?"false":"true");
+  $("mail").setAttribute("aria-disabled", ok?"false":"true");
+  $("hint").style.display = ok ? "none" : "block";
+  save();
+}
+function setOpen(on){
+  $("drawer").classList.toggle("on",on);
+  $("scrim").classList.toggle("on",on);
+  if(on)$("close").focus(); else $("open").focus();
+}
+document.addEventListener("click",function(e){
+  var t = e.target.closest("button,a"); if(!t) return;
+  if(t.dataset.t){filter=t.dataset.t;renderChips();renderGrid()}
+  if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;renderCart();var o=t.textContent;t.textContent="Added";setTimeout(function(){t.textContent=o},900)}
+  if(t.dataset.inc){cart[t.dataset.inc]++;renderCart()}
+  if(t.dataset.dec){cart[t.dataset.dec]--;renderCart()}
+  if(t.id==="open")setOpen(true);
+  if(t.id==="close")setOpen(false);
+});
+$("scrim").addEventListener("click",function(){setOpen(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
+$("name").addEventListener("input",renderCart);
+$("addr").addEventListener("input",renderCart);
+renderChips();renderGrid();renderCart();
+</script>
+</body>
+</html>
